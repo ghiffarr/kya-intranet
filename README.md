@@ -22,7 +22,7 @@ No environment variables or credentials are needed for the starter page.
 
 ## Git workflow
 
-The repository is private under the personal GitHub account for now, as requested. Use feature branches and pull requests targeting `main`:
+The repository is public under the personal GitHub account, as requested. Keep credentials and private client material outside this repository. Use feature branches and pull requests targeting `main`:
 
 ```sh
 git switch -c feature/short-description
