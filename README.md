@@ -52,7 +52,7 @@ The Vertex connection was previously reported working in ClickUp; this setup doe
 
 - Development: Next.js, React, TypeScript.
 - Seminar request pilot: Microsoft Forms and Power Automate after routing and approval rules are confirmed.
-- Proposed production host: Vercel, pending KYA IT approval. No deployment is configured yet.
+- Development hosting: Vercel project `ghiffarrs-projects/kya-intranet`, connected to this personal GitHub repository. The starter is deployed to the production target for development review. KYA production hosting remains pending KYA IT approval.
 - Staff access: confirm identity provider and protection for pages, APIs, and direct document links with KYA IT. Microsoft Entra ID is the proposed option if KYA uses it. Authentication is not implemented in this starter; use sample content only.
 
 ## References
@@ -60,3 +60,13 @@ The Vertex connection was previously reported working in ClickUp; this setup doe
 - [Environment setup](https://app.clickup.com/t/z8uq9mj48r)
 - [Sitemap, user flows, and prototype](https://app.clickup.com/t/z8uq9mj48k)
 - [Technical recommendations](https://app.clickup.com/t/z8uq9mj4nt)
+
+## Vercel environment
+
+- Project dashboard: https://vercel.com/ghiffarrs-projects/kya-intranet
+- Stable deployment URL: https://kya-intranet-ghiffarrs-projects.vercel.app
+- Framework: Next.js; Node.js 26.x; install: `npm ci`; build: `npm run build`.
+- Repository root is the application root. `main` is the production branch; feature branches use preview deployments.
+- Vercel Authentication is enabled for Vercel deployment URLs. This is developer access protection, not KYA employee authentication.
+- No app environment variables are currently required. Vertex AI credentials belong to the local coding tool and must not be uploaded to Vercel.
+- Employee identity, document access, real data storage, and the Microsoft Forms/Power Automate pilot still require implementation and KYA configuration before staff use.
