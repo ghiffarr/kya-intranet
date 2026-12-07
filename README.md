@@ -64,7 +64,7 @@ The Vertex connection was previously reported working in ClickUp; this setup doe
 ## Vercel environment
 
 - Project dashboard: https://vercel.com/ghiffarrs-projects/kya-intranet
-- Stable deployment URL: https://kya-intranet-ghiffarrs-projects.vercel.app
+- Stable deployment URL: https://kya-intranet.vercel.app
 - Framework: Next.js; Node.js 26.x; install: `npm ci`; build: `npm run build`.
 - Repository root is the application root. `main` is the production branch; feature branches use preview deployments.
 - Vercel Authentication is enabled for Vercel deployment URLs. This is developer access protection, not KYA employee authentication.
