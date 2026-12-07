@@ -120,6 +120,20 @@ export const people = [
     detail: "Staff resources and onboarding",
   },
 ];
+export const protocols = [
+  { title: "Project Initiation", id: "project-initiation" },
+  { title: "RFQ Process", id: "rfq-process" },
+  { title: "Fee Proposal", id: "fee-proposal" },
+  {
+    title: "Contract Execution and Budget Population",
+    id: "contract-execution",
+  },
+  {
+    title: "Ajera Project Management and Maintenance",
+    id: "ajera-project-management",
+  },
+];
+
 export const searchItems = [
   ...sections.map((s) => ({
     title: s.title,
@@ -132,6 +146,10 @@ export const searchItems = [
     href: "/resources",
   })),
   { title: "Ajera timesheets", category: "How-To", href: "/how-to" },
-  { title: "Fee proposal", category: "Project Protocols", href: "/protocols" },
+  ...protocols.map(({ title, id }) => ({
+    title,
+    category: "Project Protocols",
+    href: `/protocols#${id}`,
+  })),
   ...people.map((p) => ({ title: p.name, category: p.team, href: "/people" })),
 ];

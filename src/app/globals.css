@@ -2069,3 +2069,14 @@ select {
     visibility: visible;
   }
 }
+
+.guide-card + .guide-card {
+  margin-top: 20px;
+}
+ol.protocol-steps {
+  padding-inline-start: 1.4rem;
+  line-height: 1.6;
+}
+ol.protocol-steps li + li {
+  margin-top: 10px;
+}

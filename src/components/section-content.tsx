@@ -8,7 +8,7 @@ import {
   Check,
   ArrowUpRight,
 } from "lucide-react";
-import { resources, people, events } from "@/lib/content";
+import { resources, people, events, protocols } from "@/lib/content";
 import { DetailDialog } from "./detail-dialog";
 const steps = [
   "Open the timesheet for the current pay period.",
@@ -220,19 +220,24 @@ export function SectionContent({ section }: { section: string }) {
   if (section === "protocols")
     return (
       <>
-        <div className="protocol-phase">
-          <span className="phase-number">01</span>
-          <div>
-            <p className="eyebrow">PROJECT ACQUISITION</p>
-            <h2>Start with a shared understanding.</h2>
-            <p>
-              Draft example for review. The complete protocol library will
-              follow approved content.
-            </p>
-          </div>
-        </div>
         <article className="guide-card">
-          <h2>Fee proposal</h2>
+          <h2>First five protocols</h2>
+          <p>KYA confirmed these five topics for the initial protocol library.</p>
+          <ol className="protocol-steps">
+            {protocols.map(({ title, id }) => (
+              <li key={id} id={id === "fee-proposal" ? undefined : id}>
+                {id === "fee-proposal" ? (
+                  <><Link className="text-button" href="#fee-proposal">{title}</Link> · Draft example</>
+                ) : (
+                  <>{title} · Details pending</>
+                )}
+              </li>
+            ))}
+          </ol>
+        </article>
+        <article className="guide-card" id="fee-proposal">
+          <h2>Fee Proposal</h2>
+          <p>Draft example for review.</p>
           <div className="protocol-steps">
             {[
               [
