@@ -8,10 +8,16 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "test:auth": "node scripts/smoke-auth.mjs",
+    "test": "node scripts/test-auth-server.mjs",
+    "accounts:setup": "node scripts/create-review-accounts.mjs"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "lucide-react": "^1.88.0",
     "next": "16.5.0",
+    "next-auth": "^5.0.0-beta.32",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
