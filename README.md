@@ -35,19 +35,6 @@ gh pr create --base main
 
 GitHub Actions runs the same checks on PRs and pushes to `main`. Configure reviewer requirements when the project moves to Dorxata ownership.
 
-## OpenCode and Vertex AI
-
-OpenCode is installed on this machine. RJ provided the Vertex AI service-account credentials separately in ClickUp. Keep that JSON file outside this repository. In a terminal, use RJ's configuration with your actual credential path:
-
-```sh
-export GOOGLE_APPLICATION_CREDENTIALS="/absolute/path/outside/repository/dorxata-opencode.json"
-export GOOGLE_CLOUD_PROJECT="lucident-alpha"
-export VERTEX_LOCATION="global"
-opencode
-```
-
-The Vertex connection was previously reported working in ClickUp; this setup does not re-test the external credentials. Never commit the JSON key or paste it into source files.
-
 ## Implementation decisions
 
 - Development: Next.js, React, TypeScript.
