@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KYA intranet
 
-## Getting Started
+Next.js App Router, React, and TypeScript development foundation. The black-and-white functional prototype and FigJam sitemap remain design references; this starter does not yet implement their features.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 26.7.0 (recorded in `.nvmrc`) and npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Development binds to the local machine only.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run check  # ESLint, route generation, TypeScript, production build
+npm start      # serve the production build after npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+No environment variables or credentials are needed for the starter page.
 
-## Learn More
+## Git workflow
 
-To learn more about Next.js, take a look at the following resources:
+The repository is private under the personal GitHub account for now, as requested. Use feature branches and pull requests targeting `main`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+git switch -c feature/short-description
+# make changes, then npm run check
+git add <changed-files>
+git commit -m "Describe the change"
+git push -u origin HEAD
+gh pr create --base main
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+GitHub Actions runs the same checks on PRs and pushes to `main`. Configure reviewer requirements when the project moves to Dorxata ownership.
 
-## Deploy on Vercel
+## OpenCode and Vertex AI
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+OpenCode is installed on this machine. RJ provided the Vertex AI service-account credentials separately in ClickUp. Keep that JSON file outside this repository. In a terminal, use RJ's configuration with your actual credential path:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+export GOOGLE_APPLICATION_CREDENTIALS="/absolute/path/outside/repository/dorxata-opencode.json"
+export GOOGLE_CLOUD_PROJECT="lucident-alpha"
+export VERTEX_LOCATION="global"
+opencode
+```
+
+The Vertex connection was previously reported working in ClickUp; this setup does not re-test the external credentials. Never commit the JSON key or paste it into source files.
+
+## Implementation decisions
+
+- Development: Next.js, React, TypeScript.
+- Seminar request pilot: Microsoft Forms and Power Automate after routing and approval rules are confirmed.
+- Proposed production host: Vercel, pending KYA IT approval. No deployment is configured yet.
+- Staff access: confirm identity provider and protection for pages, APIs, and direct document links with KYA IT. Microsoft Entra ID is the proposed option if KYA uses it. Authentication is not implemented in this starter; use sample content only.
+
+## References
+
+- [Environment setup](https://app.clickup.com/t/z8uq9mj48r)
+- [Sitemap, user flows, and prototype](https://app.clickup.com/t/z8uq9mj48k)
+- [Technical recommendations](https://app.clickup.com/t/z8uq9mj4nt)

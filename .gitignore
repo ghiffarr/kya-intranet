@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Service account credentials stay outside the repository
+*service-account*.json
+dorxata-opencode.json
