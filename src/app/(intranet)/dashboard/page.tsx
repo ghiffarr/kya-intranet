@@ -42,7 +42,7 @@ export default async function Dashboard() {
       </div>
       <section className="quick-section">
         <div className="section-heading">
-          <h2>Your everyday essentials</h2>
+          <h2>Quick links</h2>
         </div>
         <div className="quick-grid">
           {quickLinks.map(({ title, href, Icon }) => (
@@ -73,11 +73,7 @@ export default async function Dashboard() {
                 title="December studio update"
                 label="Read the story"
               >
-                <p>
-                  Laulima brings the studio’s everyday essentials together. Find
-                  templates in Resources, explore staff guides in How-To, and
-                  connect with colleagues in People.
-                </p>
+                <p>Sample announcement.</p>
               </DetailDialog>
             </div>
           </article>
@@ -109,10 +105,7 @@ export default async function Dashboard() {
                       {e.month} {e.day}, 2026 · {e.time}
                     </p>
                     <p>{e.description}</p>
-                    <p className="muted">
-                      Illustrative event only. Calendar integration and official
-                      event details are pending.
-                    </p>
+
                   </DetailDialog>
                 </div>
               </article>

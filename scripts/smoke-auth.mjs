@@ -77,7 +77,7 @@ if (base.startsWith("https:"))
   );
 const dashboard = await request("/dashboard");
 assert.equal(dashboard.status, 200);
-assert.match(await dashboard.text(), /Your everyday essentials/);
+assert.match(await dashboard.text(), /Quick links/);
 for (const path of [
   "/resources",
   "/how-to",

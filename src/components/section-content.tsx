@@ -58,11 +58,7 @@ export function SectionContent({ section }: { section: string }) {
                 <FileText size={24} strokeWidth={1.4} />
                 <h2>{r.title}</h2>
                 <DetailDialog title={r.title} label="View resource">
-                  <p>{r.description}</p>
-                  <p>
-                    This is a placeholder for the approved KYA document. No
-                    client file is included in this public-source review build.
-                  </p>
+                  <p>File pending.</p>
                 </DetailDialog>
               </article>
             ))}
@@ -120,10 +116,7 @@ export function SectionContent({ section }: { section: string }) {
                   </p>
                   <p>{p.detail}</p>
                   <p>Typical office days: {p.days}.</p>
-                  <p className="muted">
-                    Fictional sample profile. Contact information and live
-                    schedules are not connected.
-                  </p>
+
                 </DetailDialog>
               </article>
             ))}
@@ -163,9 +156,7 @@ export function SectionContent({ section }: { section: string }) {
                   {e.month} {e.day}, 2026 · {e.time} Hawaii time
                 </p>
                 <p>{e.description}</p>
-                <p className="muted">
-                  Sample event only; no calendar invitation will be sent.
-                </p>
+
               </DetailDialog>
             </article>
           ))}
@@ -175,12 +166,8 @@ export function SectionContent({ section }: { section: string }) {
   if (section === "how-to")
     return (
       <article className="guide-card">
-        <p className="eyebrow">EVERYDAY GUIDANCE</p>
         <h2>Ajera timesheets</h2>
-        <p>
-          A sample checklist to help you prepare and review a timesheet.
-          Approved instructions and training videos will be added later.
-        </p>
+
         <div className="guide-progress">
           <span>
             {checked.length} of {steps.length} steps complete
@@ -270,35 +257,13 @@ export function SectionContent({ section }: { section: string }) {
     return (
       <div className="resource-grid">
         {[
-          [
-            "01",
-            "Your first days",
-            "Find your people and learn your way around the studio.",
-            "/people",
-          ],
-          [
-            "02",
-            "Your everyday essentials",
-            "Start with the handbook and shared resources.",
-            "/resources",
-          ],
-          [
-            "03",
-            "The way we work",
-            "Explore practical guides for everyday tasks.",
-            "/how-to",
-          ],
-          [
-            "04",
-            "Stay connected",
-            "See upcoming studio moments and introductions.",
-            "/calendar",
-          ],
-        ].map(([n, t, d, h]) => (
-          <Link className="content-card onboarding-step" href={h} key={n}>
-            <span className="phase-number">{n}</span>
-            <h2>{t}</h2>
-            <p>{d}</p>
+          ["People", "/people"],
+          ["Resources", "/resources"],
+          ["How-To", "/how-to"],
+          ["Calendar", "/calendar"],
+        ].map(([title, href]) => (
+          <Link className="content-card onboarding-step" href={href} key={href}>
+            <h2>{title}</h2>
             <span className="text-button">
               Explore <ArrowUpRight size={16} />
             </span>
@@ -308,20 +273,8 @@ export function SectionContent({ section }: { section: string }) {
     );
   return (
     <article className="guide-card">
-      <p className="eyebrow">STUDIO LIFE · SAMPLE STORY</p>
-      <h2>A new place to come together.</h2>
-      <p>
-        Meet Laulima: a home for our shared knowledge, everyday resources, and
-        the stories that connect us.
-      </p>
-      <p>
-        Find the right template. Get a little guidance. Connect with a
-        colleague. This is a shared place to make the everyday a little easier.
-      </p>
-      <p className="muted">
-        This review story is illustrative. Approved studio news and publishing
-        tools will follow.
-      </p>
+      <h2>December studio update</h2>
+      <p>Sample announcement.</p>
       <Link className="text-button" href="/dashboard">
         Back to Home <ArrowRight size={16} />
       </Link>

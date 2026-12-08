@@ -53,7 +53,6 @@ export function Shell({
         >
           KYA<span>LAULIMA</span>
         </Link>
-        <p className="nav-label">YOUR STUDIO</p>
         <nav aria-label="Main navigation">
           {sections.map((s) => (
             <Link
@@ -163,7 +162,7 @@ export function Shell({
                       </Link>
                     ))
                   ) : (
-                    <p>No results. Try “timesheets” or “people”.</p>
+                    <p>No results.</p>
                   )}
                 </div>
               )}

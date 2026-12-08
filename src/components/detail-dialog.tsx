@@ -29,7 +29,6 @@ export function DetailDialog({
         }}
       >
         <div className="dialog-heading">
-          <span className="eyebrow">STUDIO PREVIEW</span>
           <button
             className="icon-button"
             aria-label="Close dialog"
