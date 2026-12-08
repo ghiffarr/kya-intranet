@@ -31,7 +31,7 @@ button svg, a svg { vertical-align: middle; }
 }
 
 .login-page, .not-found { max-width: 28rem; margin: 10vh auto; padding: 1rem; }
-.login-form { display: grid; gap: 0.6rem; }
+.login-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .password-field { display: flex; gap: 0.5rem; }
 .password-field input { flex: 1; min-width: 0; }
 .form-error { margin: 0.5rem 0 0; }
@@ -52,6 +52,7 @@ button svg, a svg { vertical-align: middle; }
   gap: 0.65rem;
 }
 .topbar, .section-heading, .dialog-heading { justify-content: space-between; }
+.topbar-actions, .global-search, .filter-search { min-width: 0; }
 .global-search { position: relative; }
 .global-search input, .filter-search input { width: 100%; min-width: 0; }
 .search-results {
@@ -98,7 +99,7 @@ button svg, a svg { vertical-align: middle; }
 .dialog-heading { justify-content: flex-end; }
 .loading-state { padding: 1rem; }
 
-@media (max-width: 640px) {
+@media (max-width: 800px) {
   .app-shell { display: block; }
   .mobile-menu { display: inline-block; }
   .sidebar { display: none; }
@@ -106,7 +107,7 @@ button svg, a svg { vertical-align: middle; }
     display: block;
     position: fixed;
     inset: 0 auto 0 0;
-    width: min(16rem, 75vw);
+    width: min(18rem, 85vw);
     overflow-y: auto;
     background: white;
     z-index: 4;
@@ -119,7 +120,23 @@ button svg, a svg { vertical-align: middle; }
     width: 100%;
     background: rgb(0 0 0 / 25%);
   }
-  .topbar { flex-wrap: wrap; }
+  .topbar { align-items: stretch; flex-direction: column; }
+  .global-search input { flex: 1; }
+  .search-results { width: min(24rem, 100%); }
+  .sidebar nav a, .topbar button, .sidebar-footer button { min-height: 44px; }
+  .sidebar nav a { display: flex; align-items: center; }
   .dashboard-columns, .resource-grid { grid-template-columns: 1fr; }
-  .filter-bar { flex-wrap: wrap; }
+  .filter-bar, .calendar-item, .event-row { flex-wrap: wrap; }
+  .filter-search { flex: 1 1 12rem; }
+  .filter-bar select { max-width: 100%; }
+  .calendar-item > *, .event-row > * { min-width: 0; max-width: 100%; }
+}
+
+@media (max-width: 420px) {
+  .main-content { padding: 1rem; }
+  .quick-grid { grid-template-columns: 1fr; }
+  .filter-bar > * { width: 100%; }
+  .filter-bar select { width: 100%; }
+  .filter-search { flex-basis: auto; }
+  .section-heading { flex-wrap: wrap; }
 }
