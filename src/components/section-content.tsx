@@ -3,7 +3,6 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  FileText,
   Search,
   Check,
   ArrowUpRight,
@@ -55,7 +54,6 @@ export function SectionContent({ section }: { section: string }) {
             )
             .map((r) => (
               <article className="content-card" key={r.title}>
-                <FileText size={24} strokeWidth={1.4} />
                 <h2>{r.title}</h2>
                 <DetailDialog title={r.title} label="View resource">
                   <p>File pending.</p>
@@ -99,7 +97,6 @@ export function SectionContent({ section }: { section: string }) {
             )
             .map((p) => (
               <article className="content-card person-card" key={p.name}>
-                <span className="avatar large">{p.initials}</span>
                 <h2>{p.name}</h2>
                 <p>
                   {p.role}

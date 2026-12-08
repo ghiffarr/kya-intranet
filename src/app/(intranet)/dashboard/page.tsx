@@ -2,11 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  FolderOpen,
-  BookOpen,
-  Users,
-  Layers3,
-  Sparkles,
 } from "lucide-react";
 import { requireUser } from "@/lib/session";
 import { events } from "@/lib/content";
@@ -15,22 +10,18 @@ const quickLinks = [
   {
     title: "Forms & templates",
     href: "/resources",
-    Icon: FolderOpen,
   },
   {
     title: "Ajera timesheets",
     href: "/how-to",
-    Icon: BookOpen,
   },
   {
     title: "Find a colleague",
     href: "/people",
-    Icon: Users,
   },
   {
     title: "Project Protocols",
     href: "/protocols",
-    Icon: Layers3,
   },
 ];
 export default async function Dashboard() {
@@ -45,14 +36,8 @@ export default async function Dashboard() {
           <h2>Quick links</h2>
         </div>
         <div className="quick-grid">
-          {quickLinks.map(({ title, href, Icon }) => (
+          {quickLinks.map(({ title, href }) => (
             <Link className="quick-card" key={title} href={href}>
-              <div className="quick-top">
-                <span className="icon-tile">
-                  <Icon size={21} strokeWidth={1.5} />
-                </span>
-                <ArrowUpRight size={17} />
-              </div>
               <h3>{title}</h3>
             </Link>
           ))}
@@ -112,7 +97,6 @@ export default async function Dashboard() {
             ))}
           </div>
           <Link href="/start-here" className="onboarding-card">
-            <Sparkles size={22} />
             <div>
               <strong>Start Here</strong>
             </div>

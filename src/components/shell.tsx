@@ -4,14 +4,11 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   ArrowUpRight,
-  ChevronDown,
-  LogOut,
   Menu,
   Search,
   X,
 } from "lucide-react";
 import { sections, searchItems } from "@/lib/content";
-import { NavIcon } from "./icons";
 import { logOut } from "@/app/actions";
 
 export function Shell({
@@ -25,11 +22,6 @@ export function Shell({
   const [menu, setMenu] = useState(false);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-  const initials = name
-    .split(" ")
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join("");
   const results = query.trim()
     ? searchItems.filter((i) =>
         `${i.title} ${i.category}`
@@ -46,13 +38,6 @@ export function Shell({
         id="studio-navigation"
         className={`sidebar ${menu ? "is-open" : ""}`}
       >
-        <Link
-          href="/dashboard"
-          className="wordmark"
-          onClick={() => setMenu(false)}
-        >
-          KYA<span>LAULIMA</span>
-        </Link>
         <nav aria-label="Main navigation">
           {sections.map((s) => (
             <Link
@@ -64,17 +49,13 @@ export function Shell({
                 setSearchOpen(false);
               }}
             >
-              <NavIcon name={s.icon} />
               <span>{s.title}</span>
-              {path === `/${s.slug}` && <span className="nav-dot" />}
             </Link>
           ))}
         </nav>
         <div className="sidebar-footer">
-          <span className="avatar">{initials}</span>
           <div>
             <strong>{name}</strong>
-            <span>Review account</span>
           </div>
           <form action={logOut}>
             <button
@@ -82,7 +63,7 @@ export function Shell({
               aria-label="Sign out"
               title="Sign out"
             >
-              <LogOut size={18} />
+              Sign out
             </button>
           </form>
         </div>
@@ -106,8 +87,6 @@ export function Shell({
             >
               <Menu size={20} />
             </button>
-            <span>Our intranet</span>
-            <span className="slash">/</span>
             <strong>
               {sections.find((s) => path === `/${s.slug}`)?.title ?? "Home"}
             </strong>
@@ -167,16 +146,11 @@ export function Shell({
                 </div>
               )}
             </div>
-            <span className="avatar small">{initials}</span>
-            <ChevronDown size={14} className="profile-chevron" />
           </div>
         </header>
         <main id="main-content" className="main-content" tabIndex={-1}>
           {children}
         </main>
-        <footer className="app-footer">
-          <span>KYA · Laulima</span>
-        </footer>
       </div>
     </div>
   );
