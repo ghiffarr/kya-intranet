@@ -71,15 +71,6 @@ export function Shell({
             </Link>
           ))}
         </nav>
-        <div className="sidebar-note">
-          <span className="note-symbol">✳</span>
-          <p>
-            Many hands.
-            <br />
-            <strong>One shared purpose.</strong>
-          </p>
-          <span className="note-caption">THE SPIRIT OF LAULIMA</span>
-        </div>
         <div className="sidebar-footer">
           <span className="avatar">{initials}</span>
           <div>
@@ -142,7 +133,6 @@ export function Shell({
                 }}
                 autoComplete="off"
               />
-              <span className="search-hint">Search</span>
               {searchOpen && query.trim() && (
                 <div className="search-results">
                   <div className="search-results-heading">
@@ -178,7 +168,6 @@ export function Shell({
                 </div>
               )}
             </div>
-            <span className="topbar-review">Review build</span>
             <span className="avatar small">{initials}</span>
             <ChevronDown size={14} className="profile-chevron" />
           </div>
@@ -188,11 +177,6 @@ export function Shell({
         </main>
         <footer className="app-footer">
           <span>KYA · Laulima</span>
-          <span>
-            Initial review · All names, events, and documents are sample
-            content.
-          </span>
-          <span>Better, together.</span>
         </footer>
       </div>
     </div>

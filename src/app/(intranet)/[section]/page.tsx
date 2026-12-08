@@ -16,12 +16,7 @@ export default async function SectionPage({
   return (
     <>
       <div className="page-heading">
-        <div>
-          <p className="eyebrow">YOUR CONNECTED STUDIO</p>
-          <h1>{info.title}</h1>
-          <p>{info.description}</p>
-        </div>
-        <span className="sample-tag">SAMPLE CONTENT</span>
+        <h1>{info.title}</h1>
       </div>
       <SectionContent section={section} />
     </>

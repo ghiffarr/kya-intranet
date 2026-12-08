@@ -2080,3 +2080,17 @@ ol.protocol-steps {
 ol.protocol-steps li + li {
   margin-top: 10px;
 }
+
+.login-content h1 {
+  font-size: 32px;
+  margin-bottom: 28px;
+}
+.sidebar {
+  overflow-y: auto;
+}
+.sidebar-footer {
+  margin-top: auto;
+}
+.page-heading + .quick-section {
+  margin-top: 0;
+}

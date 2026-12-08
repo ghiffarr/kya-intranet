@@ -56,9 +56,7 @@ export function SectionContent({ section }: { section: string }) {
             .map((r) => (
               <article className="content-card" key={r.title}>
                 <FileText size={24} strokeWidth={1.4} />
-                <p className="eyebrow">{r.category}</p>
                 <h2>{r.title}</h2>
-                <p>{r.description}</p>
                 <DetailDialog title={r.title} label="View resource">
                   <p>{r.description}</p>
                   <p>
@@ -222,7 +220,6 @@ export function SectionContent({ section }: { section: string }) {
       <>
         <article className="guide-card">
           <h2>First five protocols</h2>
-          <p>KYA confirmed these five topics for the initial protocol library.</p>
           <ol className="protocol-steps">
             {protocols.map(({ title, id }) => (
               <li key={id} id={id === "fee-proposal" ? undefined : id}>
@@ -237,7 +234,7 @@ export function SectionContent({ section }: { section: string }) {
         </article>
         <article className="guide-card" id="fee-proposal">
           <h2>Fee Proposal</h2>
-          <p>Draft example for review.</p>
+          <p>Draft workflow</p>
           <div className="protocol-steps">
             {[
               [
