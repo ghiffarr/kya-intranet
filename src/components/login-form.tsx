@@ -47,9 +47,6 @@ export function LoginForm() {
         {pending ? "Signing in…" : "Sign in"}
         <ArrowRight size={18} />
       </button>
-      <p className="login-help">
-        Need access? Ask your project contact for a review account.
-      </p>
     </form>
   );
 }

@@ -34,7 +34,7 @@ button svg, a svg { vertical-align: middle; }
 .login-form { display: grid; gap: 0.6rem; }
 .password-field { display: flex; gap: 0.5rem; }
 .password-field input { flex: 1; min-width: 0; }
-.login-help, .form-error { margin: 0.5rem 0 0; }
+.form-error { margin: 0.5rem 0 0; }
 .form-error { font-weight: 600; }
 
 .app-shell { display: grid; grid-template-columns: 13rem minmax(0, 1fr); min-height: 100vh; }
