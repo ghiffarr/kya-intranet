@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Search,
   Check,
-  ArrowUpRight,
 } from "lucide-react";
 import { resources, people, events, protocols } from "@/lib/content";
 import { DetailDialog } from "./detail-dialog";
@@ -252,21 +251,15 @@ export function SectionContent({ section }: { section: string }) {
     );
   if (section === "start-here")
     return (
-      <div className="resource-grid">
-        {[
-          ["People", "/people"],
-          ["Resources", "/resources"],
-          ["How-To", "/how-to"],
-          ["Calendar", "/calendar"],
-        ].map(([title, href]) => (
-          <Link className="content-card onboarding-step" href={href} key={href}>
-            <h2>{title}</h2>
-            <span className="text-button">
-              Explore <ArrowUpRight size={16} />
-            </span>
-          </Link>
-        ))}
-      </div>
+      <ul>
+        <li>
+          <Link href="/resources">Employee Handbook</Link>
+        </li>
+        <li>Mentorship Program</li>
+        <li>The KYA Way</li>
+        <li>Your First 90 Days</li>
+        <li>The 8 P’s</li>
+      </ul>
     );
   return (
     <article className="guide-card">
