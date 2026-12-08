@@ -218,7 +218,7 @@ export function SectionContent({ section }: { section: string }) {
         <article className="guide-card" id="fee-proposal">
           <h2>Fee Proposal</h2>
           <p>Draft workflow</p>
-          <div className="protocol-steps">
+          <ol className="protocol-steps fee-workflow">
             {[
               [
                 "Prepare",
@@ -229,16 +229,13 @@ export function SectionContent({ section }: { section: string }) {
                 "Designated reviewer checks scope, fees, and assumptions.",
               ],
               ["Coordinate", "Finance receives the reviewed package."],
-            ].map(([t, d], i) => (
-              <div key={t}>
-                <span>{i + 1}</span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              </div>
+            ].map(([t, d]) => (
+              <li key={t}>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
             ))}
-          </div>
+          </ol>
           <p className="review-notice">
             Ajera budget entry is pending KYA’s confirmation of the trigger and
             responsible person.
